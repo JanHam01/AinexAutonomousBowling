@@ -1,0 +1,30 @@
+# Generated ROS / colcon output (all workspaces)
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local datasets and recordings
+data/
+rosbags/
+*.db3
+*.mcap
+
+# OS metadata and local editor settings
+.DS_Store
+*:Zone.Identifier
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Exercise 1 (Individual Assignment)
+/exercise_1/
+
+# Ignore Zip files (submissions)
+*.zip
