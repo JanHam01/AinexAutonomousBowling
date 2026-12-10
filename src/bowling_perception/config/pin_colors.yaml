@@ -1,0 +1,4 @@
+/**:
+  ros__parameters:
+    body: {h_low: 0, h_high: 14, s_low: 104, s_high: 255, v_low: 117, v_high: 255}
+    band: {h_low: 100, h_high: 130, s_low: 100, s_high: 255, v_low: 40, v_high: 255}
