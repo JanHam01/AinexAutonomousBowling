@@ -1,0 +1,63 @@
+# Walking parameters of the walking engine (ainex_walking.walking_engine).
+# Same names and units as the ROBOTIS OP3 walking module: lengths in m, period_time in ms,
+# angles in deg. The command settings and the walking ready posture at the end of the file
+# are used by walking_node.
+
+trajectory_step_s: 0.008      # gait time per control cycle [s] (the control cycle is 20 ms)
+
+# body pose
+init_x_offset: 0.0            # feet forward of the hips [m]
+init_y_offset: 0.0            # extra distance between the feet [m]
+init_z_offset: 0.025          # body lowered from straight legs [m]
+init_roll_offset: 0           # feet roll, mirrored [deg]
+init_pitch_offset: 0          # feet pitch [deg]
+init_yaw_offset: 0            # feet yaw, mirrored [deg]
+hip_pitch_offset: 20          # trunk lean forward [deg]
+
+# timing
+period_time: 400              # one gait cycle = two steps [ms of gait time]
+dsp_ratio: 0.1                # double support share of the cycle
+step_fb_ratio: 0.028          # body forward/back swing per step length
+
+# stepping (step length and turn come from cmd_vel, see the command settings below)
+z_move_amplitude: 0.02        # foot lift [m], also changed by increase_/decrease_step_height
+
+# body swing
+y_swap_amplitude: 0.025       # sideways body sway [m]
+z_swap_amplitude: 0.006       # up/down body swing [m]
+pelvis_offset: 3              # extra hip roll in single support [deg]: stance hip 100 %, swing hip 35 %;
+                              # lifts the swing side of the pelvis (against the stance hip sagging)
+arm_swing_gain: 0.0
+
+# balance correction with gyro feedback from the imu_topic (/imu/data_raw). 
+balance_enable: False
+balance_hip_roll_gain: 0.0
+balance_knee_gain: 0.0
+balance_ankle_roll_gain: 0.0
+balance_ankle_pitch_gain: 0.0
+
+# Command settings: how cmd_vel and the height topics change the gait
+max_step_xy: 0.03             # x_/y_move_amplitude at a cmd_vel of 1.0 [m]
+max_step_angle: 5.0           # angle_move_amplitude at a cmd_vel of 1.0 [deg]
+body_height_step: 0.01        # init_z_offset change per increase_/decrease_body_height [m]
+body_height_range: [0.015, 0.06]   # limits of init_z_offset [m]
+step_height_step: 0.005       # z_move_amplitude change per increase_/decrease_step_height [m]
+step_height_range: [0.0, 0.03]     # limits of z_move_amplitude [m]
+
+# Walking ready posture of the joints the gait does not move [rad, URDF/servo convention],
+# sent by walking_node on activate_walking together with the gait's standing pose (legs,
+# shoulder pitch + arm_offset).
+# sho_roll: arms 10 deg out (left negative, right positive).
+init_posture_duration: 3.0    # time to move there on activate_walking [s] (0: no move, walking at once)
+init_posture:
+  l_sho_roll: -0.174533
+  r_sho_roll: 0.174533
+  l_el_pitch: -0.10
+  r_el_pitch: 0.10
+  l_el_yaw: -1.832596
+  r_el_yaw: 1.832596
+#  l_gripper: 0.0
+#  r_gripper: 0.0
+#  head_pan: 0.0
+#  head_tilt: 0.0
+# Note: comment out the gripper and head joints, if you don't want to engage them.

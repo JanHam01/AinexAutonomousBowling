@@ -1,0 +1,15 @@
+# Link pairs that the self-collision checker does not check (given, do not change).
+# Links connected by a joint are never checked, they are not listed here.
+# The list was made with the margin below and is only valid with it.
+
+margin: 0.0015   # [m] link pairs closer than this count as colliding
+
+excluded_pairs:
+  - links: [l_knee_link, l_ank_roll_link]
+    reason: about 1 mm apart in every posture, mesh artifact
+  - links: [r_knee_link, r_ank_roll_link]
+    reason: about 1 mm apart in every posture, mesh artifact
+  - links: [l_hip_roll_link, l_ank_pitch_link]
+    reason: in contact in the seated posture (butt over the ankle)
+  - links: [r_hip_roll_link, r_ank_pitch_link]
+    reason: in contact in the seated posture (butt over the ankle)

@@ -1,0 +1,7 @@
+# Request
+string text
+
+---
+# Response
+string reversed_text
+bool palindrome_check

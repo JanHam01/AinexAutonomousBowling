@@ -1,0 +1,3 @@
+string target               # "red_cube", "green_cube" or "purple_ball"
+---
+bool success                # false if the target name is unknown

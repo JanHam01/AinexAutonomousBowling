@@ -1,0 +1,136 @@
+stand:
+  l_hip_yaw: 0.0
+  l_hip_roll: 0.0
+  l_hip_pitch: 0.0
+  l_knee: 0.0
+  l_ank_pitch: 0.0
+  l_ank_roll: 0.0
+  r_hip_yaw: 0.0
+  r_hip_roll: 0.0
+  r_hip_pitch: 0.0
+  r_knee: 0.0
+  r_ank_pitch: 0.0
+  r_ank_roll: 0.0
+  l_sho_pitch: 0.0
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+  r_sho_pitch: 0.0
+  r_sho_roll: 0.0
+  r_el_pitch: 0.0
+  r_el_yaw: 0.0
+seated:
+  l_hip_yaw: 0.0
+  l_hip_roll: 0.0
+  l_hip_pitch: -0.698
+  l_knee: 2.2
+  l_ank_pitch: 1.45
+  l_ank_roll: 0.0
+  r_hip_yaw: 0.0
+  r_hip_roll: 0.0
+  r_hip_pitch: 0.698
+  r_knee: -2.2
+  r_ank_pitch: -1.45
+  r_ank_roll: 0.0
+  l_sho_pitch: 0.611
+  l_sho_roll: -0.262
+  l_el_pitch: 0.087
+  l_el_yaw: -1.833
+  r_sho_pitch: -0.611
+  r_sho_roll: 0.262
+  r_el_pitch: -0.087
+  r_el_yaw: 1.833
+head_center:
+  head_pan: 0.0
+  head_tilt: 0.0
+l_arm_swing_a:
+  l_sho_pitch: 0.25
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+l_arm_swing_b:
+  l_sho_pitch: -0.5
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+l_arm_stand:
+  l_sho_pitch: 0.0
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+wave_left_stand:
+  l_sho_pitch: 0.0
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+wave_right_stand:
+  r_sho_pitch: 0.0
+  r_sho_roll: 0.0
+  r_el_pitch: 0.0
+  r_el_yaw: 0.0
+wave_both_stand:
+  l_sho_pitch: 0.0
+  l_sho_roll: 0.0
+  l_el_pitch: 0.0
+  l_el_yaw: 0.0
+  r_sho_pitch: 0.0
+  r_sho_roll: 0.0
+  r_el_pitch: 0.0
+  r_el_yaw: 0.0
+wave_left_up:
+  l_sho_pitch: -0.289
+  l_sho_roll: -1.55
+  l_el_pitch: -1.244
+  l_el_yaw: -1.546
+wave_right_up:
+  r_sho_pitch: 0.289
+  r_sho_roll: 1.55
+  r_el_pitch: 1.244
+  r_el_yaw: 1.546
+wave_both_up:
+  l_sho_pitch: -0.289
+  l_sho_roll: -1.55
+  l_el_pitch: -1.244
+  l_el_yaw: -1.546
+  r_sho_pitch: 0.289
+  r_sho_roll: 1.55
+  r_el_pitch: 1.244
+  r_el_yaw: 1.546
+wave_left_in:
+  l_sho_pitch: -0.293
+  l_sho_roll: -1.558
+  l_el_pitch: -1.244
+  l_el_yaw: -1.864
+wave_right_in:
+  r_sho_pitch: 0.293
+  r_sho_roll: 1.558
+  r_el_pitch: 1.244
+  r_el_yaw: 1.864
+wave_both_in:
+  l_sho_pitch: -0.293
+  l_sho_roll: -1.558
+  l_el_pitch: -1.244
+  l_el_yaw: -1.864
+  r_sho_pitch: 0.293
+  r_sho_roll: 1.558
+  r_el_pitch: 1.244
+  r_el_yaw: 1.864
+wave_left_out:
+  l_sho_pitch: -0.289
+  l_sho_roll: -1.55
+  l_el_pitch: -1.24
+  l_el_yaw: -1.018
+wave_right_out:
+  r_sho_pitch: 0.289
+  r_sho_roll: 1.55
+  r_el_pitch: 1.24
+  r_el_yaw: 1.018
+wave_both_out:
+  l_sho_pitch: -0.289
+  l_sho_roll: -1.55
+  l_el_pitch: -1.24
+  l_el_yaw: -1.018
+  r_sho_pitch: 0.289
+  r_sho_roll: 1.55
+  r_el_pitch: 1.24
+  r_el_yaw: 1.018

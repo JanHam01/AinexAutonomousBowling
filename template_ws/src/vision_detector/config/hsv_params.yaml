@@ -1,0 +1,30 @@
+/color_detector:
+  ros__parameters:
+    green_cube:
+      h_high: 85
+      h_low: 35
+      s_high: 255
+      s_low: 50
+      v_high: 255
+      v_low: 120
+    hough_max_radius: 150
+    hough_min_radius: 10
+    hough_param2: 30
+    min_area: 500
+    purple_ball:
+      h_high: 160
+      h_low: 125
+      s_high: 255
+      s_low: 50
+      v_high: 255
+      v_low: 50
+    red_cube:
+      h_high: 1
+      h_low: 170
+      s_high: 255
+      s_low: 100
+      v_high: 255
+      v_low: 50
+    start_type_description_service: true
+    use_sim_time: false
+
