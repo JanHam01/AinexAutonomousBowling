@@ -1,0 +1,7 @@
+# Store the current pin state as the "before" reference for this throw.
+# Call it while the robot looks at the pins, before the kick.
+uint8 min_frames                 # frames that must agree before storing (0 = node default)
+---
+bool success
+string message                   # reason when success is false (e.g. "pins not in view")
+PinRackState rack                # the stored "before" state

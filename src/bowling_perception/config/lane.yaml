@@ -1,0 +1,12 @@
+# Where the lane-start marker lies in the lane frame. Measure once with a ruler.
+# lane frame: on the table, lane centreline at the lane start, x down the lane, y left, z up.
+robot_localizer:
+  ros__parameters:
+    marker_id: 16
+    marker_x: 0.0         # [m] along the lane (negative = before the lane start)
+    marker_y: -0.22        # [m] left of the centreline (negative = right side)
+    marker_yaw_deg: -90.0    # [deg] lane x axis -> marker's right edge direction
+    marker_z: 0.0          # [m] marker surface above the table (cardboard thickness)
+    max_marker_age: 0.3    # [s]
+    filter_size: 5
+    rate: 10.0

@@ -1,0 +1,13 @@
+# Compare the current pin state with the one stored by CaptureRack.
+# Call it after the ball has stopped and the robot looks at the pins again.
+uint8 min_frames                 # frames that must agree before answering (0 = node default)
+---
+bool success
+string message                   # reason when success is false (e.g. "no reference captured")
+uint8 num_fallen                 # standing before and down now
+uint8[] fallen_ids
+uint8 num_standing               # still standing now (the targets for the second throw)
+uint8[] standing_ids
+uint8[] unknown_ids              # could not be decided (hidden); treated as standing by default
+PinRackState before
+PinRackState after

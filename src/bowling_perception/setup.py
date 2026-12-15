@@ -10,8 +10,9 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/' + package_name + '/config', ['config/pin_colors.yaml'])
+        ('share/' + package_name + '/config', ['config/pin_colors.yaml']),
         ('share/' + package_name + '/launch', ['launch/look_for_pins.launch.py']),
+        ('share/' + package_name + '/launch', ['launch/localize_robot.launch.py']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -30,6 +31,7 @@ setup(
             'hsv_tuner = bowling_perception.hsv_tuner:main',
             'pin_image_detector = bowling_perception.pin_image_detector:main',
             'pin_search = bowling_perception.pin_search:main',
+            'robot_localizer = bowling_perception.robot_localizer:main',
         ],
     },
 )
