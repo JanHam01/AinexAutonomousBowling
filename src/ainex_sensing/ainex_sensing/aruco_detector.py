@@ -41,6 +41,9 @@ class ArucoDetector(Node):
         self.dest_marker_id = self.declare_parameter('dest_marker_id', -1).value
         self.dest_marker_size = self.declare_parameter('dest_marker_size', 0.10).value
         self.create_subscription(Int32, '/aruco_detector/target_id', self._on_target_id, 10)
+        # Only these marker ids are used (others are ignored, also in the image); [-1] = all.
+        ids = list(self.declare_parameter('marker_ids', [-1]).value)
+        self.marker_ids = None if -1 in ids else {int(i) for i in ids}
 
         if not np.isfinite(self.marker_size) or self.marker_size <= 0:
             raise ValueError('Set marker_size to the measured length in meters.')
@@ -147,9 +150,10 @@ class ArucoDetector(Node):
         # (sharpening the image before the detection was tried: it shifts the corners, biases
         # the depth by ~1 cm and creates false markers)
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-        corners, ids, _ = self.detect(gray)
+        corners, ids = self.keep_wanted(*self.detect(gray)[:2])
         if ids is None:
-            corners, ids, _ = self.detect(self.clahe.apply(np.max(image, axis=2)))
+            corners, ids = self.keep_wanted(
+                *self.detect(self.clahe.apply(np.max(image, axis=2)))[:2])
         detected, sharpness = set(), None
 
         if ids is not None:
@@ -191,6 +195,16 @@ class ArucoDetector(Node):
         self.frames.append((detected, sharpness))
         cv2.imshow('ArUco', image)
         cv2.waitKey(1)
+
+    def keep_wanted(self, corners, ids):
+        """Drop markers whose id is not in the marker_ids parameter; (corners, None) if none
+        is left."""
+        if ids is None or self.marker_ids is None:
+            return corners, ids
+        keep = [i for i, m in enumerate(ids.flatten()) if int(m) in self.marker_ids]
+        if not keep:
+            return corners, None
+        return [corners[i] for i in keep], ids[keep]
 
     @staticmethod
     def sharpness(gray, marker_corners) -> float:

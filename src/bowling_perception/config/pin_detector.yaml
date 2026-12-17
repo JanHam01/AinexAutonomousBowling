@@ -1,0 +1,52 @@
+/pin_detector:
+  ros__parameters:
+    image_topic: /camera_image/compressed
+    camera_info_path: ''            # empty -> ainex_sensing/config/camera_ainex07.yaml
+    target_frame: lane              # pin positions in the lane frame (robot_localizer)
+    state_topic: /perception/pins
+    min_frames: 5                   # capture_rack / count_fallen need this many frames in view
+    camera_frame: camera_optical_link
+
+    # Pin colors (OpenCV HSV: H 0-179). Body tuned on your pin; band still the default dark blue.
+    # Tune with: ros2 run bowling_perception hsv_tuner
+    body: {h_low: 0, h_high: 14, s_low: 104, s_high: 255, v_low: 117, v_high: 255}   # tuned on the real pin 2026-12-10
+    band: {h_low: 100, h_high: 130, s_low: 100, s_high: 255, v_low: 40, v_high: 255}
+    use_band: false               # true once the band color is tuned (hsv_tuner, key b)
+
+    # Blob / shape thresholds
+    min_area: 150
+    min_band_area: 15
+    kernel_size: 3
+    min_aspect: 2.0               # standing pin: major/minor axis >= this
+    min_bbox_aspect: 2.2          # standing pin: box height/width (lying pin pointing at camera is stubby)
+    min_elongation: 1.4           # any pin blob must be at least this elongated (rejects hands)
+    min_solidity: 0.6             # any pin blob: area / convex hull (rejects hands, clutter)
+    vertical_close_px: 9          # bridge small vertical gaps (thin neck)
+    merge_stacked: true           # join pin head blob with the belly blob below it
+    split_touching: true          # cut blobs of pins that overlap in the image
+    count_stacked: true           # count pins standing right behind each other
+    constriction_frac: 0.5        # (stacked) rows narrower than this * widest row separate pins
+    max_tilt_deg: 25.0            # standing pin: major axis within this of vertical
+    band_top_fraction: 0.45       # band must sit in the top 45% of the blob
+    split_merged: true            # (shape fallback) split blobs carrying several bands
+    min_band_wh: 0.5              # reject tall, narrow bands (pin lying sideways)
+    min_strip_ratio: 1.0          # body below the band >= this * band width
+    strip_width_fraction: 0.5
+
+    # 3D checks / matching
+    pin_height: 0.075             # [m]
+    pin_radius: 0.012             # [m] widest radius
+    band_height: 0.06             # [m] height of the band's centre above the floor
+    min_height_ratio: 0.75        # observed / expected image height for "standing"
+    match_gate_fraction: 0.45     # max match distance as fraction of pin spacing
+
+    # Rack pose
+    auto_lock: true               # lock once all pins are seen standing
+    lock_rms_max: 0.02            # [m] max fit error to accept a lock
+    use_fixed_rack_pose: false    # true -> use rack_x/y/yaw instead of fitting
+    rack_x: 1.0                   # [m] head pin (1) in the lane frame, from ~/lock_rack
+    rack_y: 0.0
+    rack_yaw: 0.0                 # [deg]
+
+    filter_window: 8              # frames for the majority vote per pin
+    show_window: true

@@ -130,13 +130,13 @@ def split_touching_blobs(mask, p: VisionParams, max_rounds=4):
             if defects is None:
                 continue
             min_depth = 0.1 * np.sqrt(area)
-            bh = cv2.boundingRect(c)[3]
             pts = [tuple(c[d[2]][0]) for d in defects[:, 0] if d[3] / 256.0 >= min_depth]
             best = None
             for i in range(len(pts)):
                 for j in range(i + 1, len(pts)):
                     dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
-                    if abs(dy) < 1.5 * abs(dx) or abs(dy) < 0.3 * bh:
+                    thin_bridge = dx * dx + dy * dy <= 9    # pins touching at one spot
+                    if abs(dy) < 1.5 * abs(dx) and not thin_bridge:
                         continue   # near-vertical cuts only: a sideways cut splits a neck
                     trial = np.zeros_like(out)
                     cv2.drawContours(trial, [c], -1, 255, cv2.FILLED)
@@ -147,8 +147,8 @@ def split_touching_blobs(mask, p: VisionParams, max_rounds=4):
                     min_part = max(0.2 * area, p.min_area)
                     if len(parts) < 2 or cv2.contourArea(parts[1]) < min_part:
                         continue
-                    if not all(_axis_stats(q)[1] >= p.min_elongation for q in parts[:2]):
-                        continue   # both halves must still look like pins
+                    if max(_axis_stats(q)[1] for q in parts[:2]) < p.min_elongation:
+                        continue   # at least one half must look like a pin
                     score = min(_solidity(parts[0]), _solidity(parts[1]))
                     if score > _solidity(c) + 0.05 and (best is None or score > best[0]):
                         best = (score, pts[i], pts[j])

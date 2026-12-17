@@ -1,0 +1,22 @@
+# Ball detector. Measured on the robot camera 2026-12-17: ball H 0-7 (a little redder than
+# the pins, wraps to 172-179 in the shade), S 170-230; pins H 3-13 (mostly 7-10), S 90-215.
+# h_high 7 keeps the whole ball and drops most pin pixels.
+# Re-tune with: ros2 run bowling_perception hsv_tuner
+/ball_detector:
+  ros__parameters:
+    image_topic: /camera_image/compressed
+    target_frame: lane
+    camera_frame: camera_optical_link
+    state_topic: /perception/ball
+    ball: {h_low: 0, h_high: 7,  s_low: 150, s_high: 255, v_low: 90, v_high: 255}
+    h_wrap: 172              # also accept hue >= this (red wraps around 180); 180 = off
+    radius: 0.025            # [m]
+    min_area: 40             # [px]
+    min_core_px: 4.0         # smallest inscribed circle radius checked [px]
+    size_tolerance: 0.35     # inscribed radius / expected ball radius within 1 +- this
+    kernel_size: 3
+    median_n: 5              # published position = median of the last n detections
+    velocity_window: 0.5     # [s] positions used for the velocity fit
+    moving_speed: 0.08       # [m/s] fitted speed above this ...
+    min_travel: 0.03         # [m] ... and net travel over the window above this = moving
+    show_window: true

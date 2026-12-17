@@ -1,12 +1,21 @@
-# Where the lane-start marker lies in the lane frame. Measure once with a ruler.
-# lane frame: on the table, lane centreline at the lane start, x down the lane, y left, z up.
-robot_localizer:
-  ros__parameters:
-    marker_id: 16
-    marker_x: 0.0         # [m] along the lane (negative = before the lane start)
-    marker_y: -0.22        # [m] left of the centreline (negative = right side)
-    marker_yaw_deg: -90.0    # [deg] lane x axis -> marker's right edge direction
-    marker_z: 0.0          # [m] marker surface above the table (cardboard thickness)
-    max_marker_age: 0.3    # [s]
-    filter_size: 5
-    rate: 10.0
+# Where the lane-start marker (ID 16) lies in the lane frame.
+# lane frame: on the table, in the middle of the lane at its beginning (start line between
+# the two rails), x down the lane towards the pins, y left, z up.
+# Easiest: stand the robot on the lane centreline facing the pins, measure the distance from
+# the middle of its feet to the start line, enter it as start_x (negative = before the line),
+# restart, then run
+#   ros2 service call /robot_localizer/calibrate std_srvs/srv/Trigger
+# and copy the printed marker_* values here.
+/**: 
+  robot_localizer:
+    ros__parameters:
+      marker_id: 16
+      pins_x: 0.52             # [m] middle of the pin holder along the lane (head_look_at)
+      pins_y: 0.0
+      marker_x: -0.085
+      marker_y: -0.26
+      marker_yaw_deg: 3.9
+      marker_z: -0.015
+      max_marker_age: 0.3
+      filter_size: 5
+      rate: 10.0

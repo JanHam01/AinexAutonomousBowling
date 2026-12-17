@@ -118,3 +118,69 @@ class PoseFilter:
         ys = [s[1] for s in self.samples]
         dyaw = [wrap(s[2] - ref) for s in self.samples]
         return float(np.median(xs)), float(np.median(ys)), wrap(ref + float(np.median(dyaw)))
+
+
+def calibrate_marker(T_world_marker, p_world_left, p_world_right, T_world_body,
+                     start=(0.0, 0.0, 0.0), sole_offset=0.02):
+    """Marker placement in the lane frame, measured with the robot as a ruler.
+
+    Stand the robot at a known lane pose ``start`` = (x, y, yaw) facing down
+    the lane (e.g. on the centreline, x = minus the distance to the start line)
+    and pass what TF sees. Returns (marker_x, marker_y, marker_z,
+    marker_yaw) for lane.yaml.
+
+    sole_offset: ankle joint height above the sole [m] (l_sole is 2 cm below
+    l_ank_roll_link in ainex_sensing/robot_visualization.launch.py).
+    """
+    fx, fy, fyaw = footprint(np.eye(4), p_world_left, p_world_right, T_world_body)
+    floor_z = 0.5 * (p_world_left[2] + p_world_right[2]) - sole_offset
+    T_world_fp = make_T(fx, fy, floor_z, fyaw)
+    T_lane_marker = make_T(start[0], start[1], 0.0, start[2]) @ inv_T(T_world_fp) \
+        @ flatten(T_world_marker)
+    return (float(T_lane_marker[0, 3]), float(T_lane_marker[1, 3]),
+            float(T_lane_marker[2, 3]), yaw_of(T_lane_marker))
+
+
+# --- 2D localisation from the marker alone --------------------------------------------------
+# The marker lies flat on the table, so the camera's full pose relative to the table follows
+# from the marker's PnP pose alone (position, tilt and heading). From the robot model only the
+# camera's horizontal offset and heading in the body frame are used (head pan), not the head
+# tilt or the leg angles, so a wrong tilt or a crouched posture cannot scale the result.
+
+def compose2d(a, b):
+    """2D pose a then b: (x, y, yaw)."""
+    c, s = math.cos(a[2]), math.sin(a[2])
+    return (a[0] + c * b[0] - s * b[1], a[1] + s * b[0] + c * b[1], wrap(a[2] + b[2]))
+
+
+def inv2d(a):
+    """Inverse of a 2D pose."""
+    c, s = math.cos(a[2]), math.sin(a[2])
+    return (-c * a[0] - s * a[1], s * a[0] - c * a[1], wrap(-a[2]))
+
+
+def camera_in_marker2d(T_cam_marker):
+    """Camera on the table seen from the marker: (x, y, heading of the optical axis).
+
+    T_cam_marker: marker pose in the camera optical frame (TF camera_optical_link ->
+    aruco_<id>, straight from solvePnP). Also returns the camera height above the marker.
+    """
+    T = inv_T(T_cam_marker)                       # camera pose in the marker frame
+    axis = T[:3, 2]                                # optical axis (z of the optical frame)
+    return (float(T[0, 3]), float(T[1, 3]), math.atan2(axis[1], axis[0])), float(T[2, 3])
+
+
+def camera_in_body2d(T_body_cam):
+    """Camera seen from body_link, projected on the floor: (x, y, heading of optical axis)."""
+    axis = T_body_cam[:3, 2]
+    return (float(T_body_cam[0, 3]), float(T_body_cam[1, 3]), math.atan2(axis[1], axis[0]))
+
+
+def robot_in_lane2d(lane_marker2d, cam_marker2d, cam_body2d):
+    """Robot (body_link projected on the table) in the lane frame: (x, y, yaw)."""
+    return compose2d(compose2d(lane_marker2d, cam_marker2d), inv2d(cam_body2d))
+
+
+def calibrate_marker2d(start2d, cam_marker2d, cam_body2d):
+    """Marker placement in the lane frame, with the robot standing at ``start2d``."""
+    return compose2d(compose2d(start2d, cam_body2d), inv2d(cam_marker2d))
